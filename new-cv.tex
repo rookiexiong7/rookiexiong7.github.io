@@ -1,0 +1,187 @@
+% This template is designed to offer an aesthetically pleasing resume that adheres to a formal and institutional tone, making it suitable for applications to companies and research centers requiring a high degree of professionalism. Navy blue has been chosen as the primary color to align with these objectives.
+% The code is well-documented and annotated, allowing users to easily customize and modify it according to their needs. Please note that the template's content is meant to be humorous and should not be taken literally. We are grateful for your interest in using this template for your professional endeavors.
+% Author: Christian Maria Giannetti
+
+%----------------------------------------------------------------------------------------
+%  Packages And Other Document Configurations
+%----------------------------------------------------------------------------------------
+
+\documentclass{resume} % Use the custom resume.cls style
+
+% Document margins
+\usepackage[left=0.75in,top=0.6in,right=0.75in,bottom=0.6in]{geometry}
+
+% Color and hyperlink packages
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Footnote and margin adjustment packages
+\usepackage{footnote}
+\usepackage{changepage}
+
+% Fontawesome package for icons
+\usepackage{fontawesome}
+
+% Tabularx package for custom tables
+\usepackage{tabularx}
+
+% Define navyblue color
+\definecolor{navyblue}{RGB}{0,54,123}
+
+%----------------------------------------------------------------------------------------
+%   Customizations
+%----------------------------------------------------------------------------------------
+
+% Define italicitem, bolditem, and plainitem commands
+\newcommand{\italicitem}[1]{\item{\textit{#1}}}
+\newcommand{\bolditem}[1]{\item{\textbf{#1}}}
+\newcommand{\plainitem}[1]{\item{#1}}
+
+% Define user-friendly link command for hyperlinks
+\newcommand{\link}[2]{{\href{#1}{#2}}}
+
+\newcommand{\entry}[2]{#1 & #2 \tabularnewline} % Defines an entry with two arguments: #1 for the first column and #2 for the second column
+
+%----------------------------------------------------------------------------------------
+%   Define envsection command for defining a new environment section
+%----------------------------------------------------------------------------------------
+
+\newcommand{\tableEnv}[2]{%
+  \begin{rSection}{#1} % Begin rSection with the given name
+    \begin{adjustwidth}{0.0in}{0.1in} % Set the left and right margins
+      \begin{tabularx}{\linewidth}{@{} >{\bfseries}l @{\hspace{6ex}} X @{}}
+        #2 % Print the content inside the tabularx environment
+      \end{tabularx}
+    \end{adjustwidth}
+  \end{rSection}
+}
+
+%----------------------------------------------------------------------------------------
+%   Begin document
+%----------------------------------------------------------------------------------------
+
+% Set name with navyblue color
+\name{\color{navyblue} Zhixiong Zhang}
+
+\begin{document}
+
+\printPersonalInfo{
+  \personalInfo{\tag{Affiliation}\info{Shanghai Jiao Tong University \& Shanghai Innovation Institute}}
+  \personalInfo{\tag{E-mail}\info{\link{mailto:zx.zhang@sjtu.edu.cn}{zx.zhang@sjtu.edu.cn}} \infoSeparator\tag{Telephone}\info{\link{tel:+86-18328310316}{183-2831-0316}}}
+  \personalInfo{\tag{Website}\info{\link{https://rookiexiong7.github.io}{rookiexiong7.github.io}}}
+}
+
+%----------------------------------------------------------------------------------------
+%   Profile section
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Profile}
+Zhixiong Zhang is a second-year PhD student at Shanghai Jiao Tong University and Shanghai Innovation Institute. Prior to that, he received his bachelor’s degree from Harbin Institute of Technology in 2025. His research interests include Large Vision Language Models and Computer Vision.
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%   Education section
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Education}
+
+    \begin{rSubsectionNoBullet}{\bf Ph.D. student in Information Engineering}{Shanghai Jiao Tong University \& Shanghai Innovation Institute}{Shanghai, China}{Sept 2025 -- Present}
+        \italicitem{Research Direction: Large Vision Language Models and Computer Vision}
+    \end{rSubsectionNoBullet}
+
+    \begin{rSubsectionNoBullet}{\bf B.Eng. in Artificial Intelligence}{Harbin Institute of Technology}{Harbin, China}{Sept 2021 -- Jun 2025}
+        \italicitem{GPA: 95/100 (3.97/4.00), Rank: 1/71}
+    \end{rSubsectionNoBullet}
+
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%   Experience section
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Experience}
+
+    \begin{rSubsection}{JD Explore Academy}{Jan 2026 -- Present}{Research Intern at JoyAI-VL Team, Natural Language Laboratory}{Shanghai, China}
+        \item Research Direction: Visual Perception
+    \end{rSubsection}
+
+    \begin{rSubsection}{Shanghai AI Laboratory}{Aug 2024 -- Dec 2025}{Research Intern at InternLM-XComposer Team, Large Model Center}{Shanghai, China}
+        \item Research Direction: Visual Perception
+    \end{rSubsection}
+
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%   Projects section
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Projects}
+    \textbf{JoyAI-VL: An Open-soured Leading Large Vision-Language Model Series}\\
+    \textit{Intern Contributor}
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%   Publications section
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Publications}
+
+    $^{*}$ equal contribution, $^{\ddag}$ project leader, $^{\dag}$ corresponding authors
+
+    \vspace{0.1in}
+    \textit{(Co-)}\textbf{First Author Publications}
+    \begin{itemize}
+        \item \textbf{SetCon: Towards Open-Ended Referring Segmentation via Set-Level Concept Prediction} \hfill \textit{NeurIPS 2026}\\
+        \textbf{Z. Zhang}$^*$, Y. Li$^*$, S. Ding, Y. Zang$^\dag$, S. Ding, L. Xing, Y. Wang, Q. Zhang, J. Wang$^\dag$
+
+        \item \textbf{Advancing Complex Video Object Segmentation via Progressive Concept Construction} \hfill \textit{ICLR 2026}\\
+        \textbf{Z. Zhang}$^*$, S. Ding$^*$, X. Dong$^\dag$, S. He, J. Lin, J. Tang, Y. Zang, Y. Cao, D. Lin, J. Wang$^\dag$
+
+        \item \textbf{GPT4Scene: Understand 3D Scenes from Videos with Vision-Language Models} \hfill \textit{ICLR 2026}\\
+        Z. Qi$^*$, \textbf{Z. Zhang}$^*$, Y. Fang, J. Wang$^\dag$, H. Zhao$^\dag$
+    \end{itemize}
+
+    \vspace{0.05in}
+    \textbf{Co-Author Publications}
+    \begin{itemize}
+        \item \textbf{WildClawBench: A Benchmark for Real-World, Long-Horizon Agent Evaluation} \hfill \textit{arXiv 2026}\\
+        S. Ding, X. Dai, L. Xing, S. Ding, Z. Liu, J. Yang, P. Yang, \textbf{Z. Zhang}, X. Wei, X. Fang, Y. Ma, H. Duan, J. Shao, J. Wang, D. Lin, K. Chen, Y. Zang$^\dag$
+
+        \item \textbf{LoMo: Local Modality Substitution for Deeper Vision-Language Fusion} \hfill \textit{NeurIPS 2026}\\
+        F. Han, \textbf{Z. Zhang}, Z. Liang, Y. Wang, J. Wang$^\dag$
+
+        \item \textbf{CODA: Coordinating the Cerebrum and Cerebellum for a Dual-Brain Computer Use Agent with Decoupled Reinforcement Learning} \hfill \textit{arXiv 2025}\\
+        Z. Sun, Y. Cao, J. Liang, Q. Sun, Z. Liu, \textbf{Z. Zhang}, Y. Zang$^\dag$, X. Dong, K. Chen, D. Lin, J. Wang$^\dag$
+
+        \item \textbf{VLN-R1: Vision-Language Navigation via Reinforcement Fine-Tuning} \hfill \textit{arXiv 2025}\\
+        Z. Qi, \textbf{Z. Zhang}, Y. Yu$^\dag$, J. Wang$^\dag$, H. Zhao$^\dag$
+
+        \item \textbf{SongGen: A Single Stage Auto-regressive Transformer for Text-to-Song Generation} \hfill \textit{ICML 2025}\\
+        Z. Liu, S. Ding, \textbf{Z. Zhang}, X. Dong, P. Zhang, Y. Zang, Y. Cao, D. Lin, J. Wang$^\dag$
+    \end{itemize}
+
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%   Honors and Awards section
+%----------------------------------------------------------------------------------------
+
+\tableEnv{Honors and Awards}{
+    \entry{2025}{\textbf{HIT Excellent Bachelor's Thesis}}
+    \entry{2025}{\textbf{Heilongjiang Provincial Excellent Graduate}}
+    \entry{2022, 2024}{\textbf{National Scholarship} $\times$ 2}
+    \entry{2023}{\textbf{Xiaomi Special Scholarship} (¥ 20,000)}
+    \entry{2023}{\textbf{Heilongjiang Provincial Merit Student}}
+    \entry{2023}{\textbf{National First Prize}, China Collegiate IoT Design Competition (Top 1\%)}
+    \entry{2023}{\textbf{Meritorious Winner}, Mathematical Contest in Modeling (Top 7\%)}
+}
+
+%----------------------------------------------------------------------------------------
+%   Academic Services section
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Academic Services}
+    \textbf{Conference reviewer:} CVPR 2026, ICML 2026, NeurIPS 2026, ICLR 2027, WACV 2027
+\end{rSection}
+
+\end{document}

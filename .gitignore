@@ -4,6 +4,7 @@ __pycache__
 */.DS_Store
 *.pptx
 index-jinsong.html
+cv.*
 
 # Blog: sources only; build output and local dependencies stay out of Git.
 node_modules/
@@ -11,3 +12,6 @@ _site/
 .cache/
 # Keep original papers, videos, and other large references locally here.
 blog-local/
+# Temporary paper extraction, rendered previews, and LaTeX sync metadata.
+/tmp/
+*.synctex.gz

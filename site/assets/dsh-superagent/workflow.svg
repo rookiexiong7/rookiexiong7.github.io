@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="900" viewBox="0 0 1360 900" role="img" aria-labelledby="title desc">
+  <title id="title">dsh-superagent：新任务与已有工作的两条路径</title>
+  <desc id="desc">GitHub 或飞书事件经过准入与研判，生成保存授权的工单，再派给独立执行器。已有工单通过订阅接收后续消息，消息仅提供上下文。Engine、SQLite、Effects 和 Outbox 支撑持久状态与恢复。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#386d9a"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#438577"/></marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#8a98a5"/></marker>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#233545}
+      .heading{font-size:29px;font-weight:650}.body{font-size:23px}.small{font-size:20px;fill:#526575}.label{font-size:18px;font-weight:600;letter-spacing:1px;fill:#386d9a}
+      .card{fill:#fff;stroke:#c9d8e3;stroke-width:2}.context{fill:#eff7f4;stroke:#b5d3c8;stroke-width:2}
+      .flow{fill:none;stroke:#386d9a;stroke-width:3;marker-end:url(#blue)}.follow{fill:none;stroke:#438577;stroke-width:3;marker-end:url(#green)}.support{fill:none;stroke:#8a98a5;stroke-width:2;marker-end:url(#gray)}
+    </style>
+  </defs>
+  <rect width="1360" height="900" fill="#f7f9fb"/>
+  <rect x="64" y="54" width="6" height="73" rx="3" fill="#386d9a"/>
+  <text x="88" y="84" font-size="36" font-weight="700">dsh-superagent</text>
+  <text x="88" y="124" font-size="25" fill="#526575">新工作先确认授权，已有工作持续接收上下文</text>
+
+  <rect class="card" x="64" y="190" width="244" height="226" rx="14"/>
+  <text class="label" x="86" y="226">01 · 事件入口</text>
+  <text class="heading" x="86" y="269">Source</text>
+  <text class="body" x="86" y="309">GitHub · 飞书可选</text>
+  <text class="small" x="86" y="347">身份、监听范围、游标</text>
+  <text class="small" x="86" y="382">形成稳定 ID 的 Trigger</text>
+
+  <rect class="card" x="392" y="190" width="244" height="226" rx="14"/>
+  <text class="label" x="414" y="226">02 · 接单判断</text>
+  <text class="heading" x="414" y="269">Gate + Eval</text>
+  <text class="body" x="414" y="309">准入 → 模型研判</text>
+  <text class="small" x="414" y="347">明确请求 / 推断候选</text>
+  <text class="small" x="414" y="382">observe 只记录提案</text>
+
+  <rect class="card" x="720" y="190" width="244" height="226" rx="14"/>
+  <text class="label" x="742" y="226">03 · 有授权的工作</text>
+  <text class="heading" x="742" y="269">Ticket</text>
+  <text class="body" x="742" y="309">保存 Mandate</text>
+  <text class="small" x="742" y="347">范围、强度、策略版本</text>
+  <text class="small" x="742" y="382">状态独立于 Session</text>
+
+  <rect class="card" x="1048" y="190" width="244" height="226" rx="14"/>
+  <text class="label" x="1070" y="226">04 · 执行与验证</text>
+  <text class="heading" x="1070" y="269">Executor</text>
+  <text class="body" x="1070" y="309">Session + 目录</text>
+  <text class="small" x="1070" y="347">读取原始材料与代码</text>
+  <text class="small" x="1070" y="382">实现、验证、报告</text>
+
+  <path class="flow" d="M308 303H378"/>
+  <text x="350" y="283" text-anchor="middle" font-size="17" fill="#386d9a">新候选</text>
+  <path class="flow" d="M636 303H706"/>
+  <text x="678" y="283" text-anchor="middle" font-size="17" fill="#386d9a">accept</text>
+  <path class="flow" d="M964 303H1034"/>
+  <text x="1006" y="283" text-anchor="middle" font-size="17" fill="#386d9a">派工</text>
+
+  <path class="support" d="M186 416V488"/>
+  <rect class="context" x="64" y="502" width="244" height="156" rx="14"/>
+  <text class="heading" x="86" y="546">Thread</text>
+  <text class="body" x="86" y="587">已有任务的讨论</text>
+  <text class="small" x="86" y="627">补充 / Review / CI</text>
+
+  <rect class="context" x="392" y="502" width="244" height="156" rx="14"/>
+  <text class="heading" x="414" y="546">Subscription</text>
+  <text class="body" x="414" y="587">订阅后分发</text>
+  <text class="small" x="414" y="627">上下文不授予新权限</text>
+
+  <rect class="context" x="720" y="502" width="244" height="156" rx="14"/>
+  <text class="heading" x="742" y="546">Ticket Inputs</text>
+  <text class="body" x="742" y="587">原工单继续处理</text>
+  <text class="small" x="742" y="627">仍受原授权范围约束</text>
+
+  <path class="follow" d="M308 580H378"/>
+  <path class="follow" d="M636 580H706"/>
+  <path class="follow" d="M964 580H1006V372H1034"/>
+  <text x="649" y="476" text-anchor="middle" font-size="22" fill="#438577">已有工作的消息走订阅路径</text>
+
+  <path class="support" d="M1170 416V488"/>
+  <rect class="card" x="1048" y="502" width="244" height="156" rx="14"/>
+  <text class="heading" x="1070" y="546">Channel</text>
+  <text class="body" x="1070" y="587">结果 / 待人工问题</text>
+  <text class="small" x="1070" y="627">回复到原对话</text>
+
+  <text x="64" y="703" font-size="21" fill="#526575">超出范围的请求交回入口重新判断；工单完成由报告与 PR 生命周期共同决定。</text>
+
+  <rect x="64" y="742" width="1228" height="112" rx="14" fill="#e9eef3" stroke="#d4dfe7"/>
+  <text x="88" y="783" font-size="25" font-weight="650">Engine · SQLite · Effects · Outbox</text>
+  <text x="88" y="824" font-size="23" fill="#526575">事件、决定、授权、待执行动作和消息回执先保存，再交由适配器执行。</text>
+  <text x="1292" y="883" text-anchor="end" font-size="16" fill="#7b8c99">根据公开快照 6337fc8 重绘 · 2026-11-02</text>
+</svg>
