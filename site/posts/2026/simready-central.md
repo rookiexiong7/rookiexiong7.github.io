@@ -77,7 +77,7 @@ OpenUSD 是用于描述和组合 3D 场景的开放、可扩展框架。它提�
 | 语义标签 | 物体识别和带标注的合成数据 | 标签词表与任务所需标注是否一致 |
 | 材质与传感器属性 | 渲染与相应传感器仿真 | 目标传感器模型与运行时是否支持这些属性 |
 
-为解释 profile 的含义，本文进一步核对了 [SimReady Foundation 当前文档](https://nvidia.github.io/simready-foundation/latest/)。其中 **requirement** 是具体、可测试的规则；**capability** 将相关要求分类；**feature** 为特定功能组合要求；**profile** 再把功能组织成带版本的用途约定。验证失败因此可以追溯到具体规则，而不只是返回一个笼统的“资产无效”。这里引用的是 2026 年 11 月 1 日访问的在线文档，不将其当前版本细节视为原博客发布时的固定状态。
+[SimReady Foundation](https://nvidia.github.io/simready-foundation/latest/) 将相关概念进一步区分：**requirement** 是具体、可测试的规则；**capability** 将相关要求分类；**feature** 为特定功能组合要求；**profile** 再把功能组织成带版本的用途约定。验证失败因此可以追溯到具体规则，而不只是返回一个笼统的“资产无效”。
 
 ### 3.2 OEM 如何准备、发布与更新资产？
 

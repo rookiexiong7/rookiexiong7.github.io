@@ -15,8 +15,6 @@ cover: /blog/assets/towards-agentic-robots/overview.webp
 作者：Chonghan Qin、Dongming Wu、Kaituo Feng、Jiaxu Wang、Xinlei Yu、Peiwen Sun、Yijia Fan、Xilin He、Bingao Chen、Weitong Lian、Ryan Ji、Wenqi Ren、Xiaobin Hu、Dahua Lin、Yu-Gang Jiang、Xiangyu Yue  
 **单位：** MMLab, The Chinese University of Hong Kong；Fudan University；NovaXBot；Tsinghua University；Zhejiang University；Sun Yat-sen University
 
-本文解读的是 *Towards Agentic Robots: Model, Data, Environment, and Harness*，以 2026 年 10 月 14 日发布的 arXiv v1 为准。Awesome Agentic Robots 是它的配套文献仓库；本文以论文的定义和分类为依据，并对两项代表性工作的实验回查原文。
-
 ## 1. Motivation：会开抽屉，不等于能可靠取出目标
 
 考虑一个任务：“从抽屉里取出蓝色物体，放到桌面上。”一个已经训练好的机器人策略，可能能够完成抓住把手、拉开抽屉这段动作。但完整任务还要求系统判断：把手在哪里，抽屉是否真的打开，目标有没有被遮挡，抓取是否落空，以及下一项技能能否从当前姿态开始执行。

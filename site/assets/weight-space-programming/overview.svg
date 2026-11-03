@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">Weight-Space Programming：读取、修复与编写权重</title>
+  <desc id="desc">Astra 接收自然语言目标、网络架构、输入输出含义与权重，推断网络功能，局部修复已有参数，或从全零参数编写策略。部分实验允许 Python 分析和受限前向反馈，编辑过程禁止训练及梯度下降。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#6d7c8c"/></marker>
+    <marker id="feedback-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8797a9"/></marker>
+  </defs>
+  <rect width="1120" height="560" rx="18" fill="#f6f8fc"/>
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="42" y="53" fill="#172d46" font-size="29" font-weight="700">Weight-Space Programming</text>
+    <text x="42" y="88" fill="#566779" font-size="19">把自然语言目标落实为对神经网络权重的直接操作</text>
+
+    <rect x="42" y="161" width="263" height="239" rx="15" fill="#ffffff" stroke="#ced9e6" stroke-width="1.5"/>
+    <rect x="42" y="161" width="5" height="239" rx="2" fill="#8197b2"/>
+    <text x="66" y="202" fill="#203c5a" font-size="22" font-weight="600">目标 + 网络信息</text>
+    <text x="66" y="242" fill="#526477" font-size="19">自然语言任务说明</text>
+    <text x="66" y="273" fill="#526477" font-size="19">架构与输入输出含义</text>
+    <text x="66" y="304" fill="#526477" font-size="19">已有权重 / 全零张量</text>
+    <line x1="66" y1="324" x2="281" y2="324" stroke="#e1e7ef"/>
+    <text x="66" y="352" fill="#758397" font-size="17">例如：修复推理循环</text>
+    <text x="66" y="379" fill="#758397" font-size="17">或写出一个围棋策略</text>
+
+    <path d="M305 278 H358" stroke="#6d7c8c" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="367" y="188" width="238" height="181" rx="17" fill="#eaf1ff" stroke="#a4b9dd" stroke-width="1.5"/>
+    <text x="486" y="238" text-anchor="middle" fill="#2a4e85" font-size="26" font-weight="700">GPT-6 Astra</text>
+    <text x="486" y="277" text-anchor="middle" fill="#365b88" font-size="20">分析计算与失败原因</text>
+    <text x="486" y="308" text-anchor="middle" fill="#365b88" font-size="20">设计电路并读写参数</text>
+    <text x="486" y="344" text-anchor="middle" fill="#6a7d97" font-size="17">通过推理组织操作</text>
+
+    <path d="M605 278 H640 V179 H668 M640 278 H668 M640 278 V377 H668" stroke="#6d7c8c" stroke-width="2.1" fill="none"/>
+    <path d="M654 179 H669" stroke="#6d7c8c" stroke-width="2.1" fill="none" marker-end="url(#arrow)"/>
+    <path d="M654 278 H669" stroke="#6d7c8c" stroke-width="2.1" fill="none" marker-end="url(#arrow)"/>
+    <path d="M654 377 H669" stroke="#6d7c8c" stroke-width="2.1" fill="none" marker-end="url(#arrow)"/>
+
+    <rect x="680" y="132" width="396" height="93" rx="13" fill="#ffffff" stroke="#bdd0eb" stroke-width="1.5"/>
+    <rect x="694" y="148" width="69" height="30" rx="8" fill="#e7effc"/>
+    <text x="729" y="169" text-anchor="middle" fill="#355d91" font-size="17" font-weight="700">READ</text>
+    <text x="779" y="172" fill="#203c5a" font-size="22" font-weight="600">读取权重</text>
+    <text x="703" y="205" fill="#526477" font-size="19">推断训练任务、形状与计算电路</text>
+
+    <rect x="680" y="232" width="396" height="93" rx="13" fill="#ffffff" stroke="#b6d8ce" stroke-width="1.5"/>
+    <rect x="694" y="248" width="69" height="30" rx="8" fill="#e4f3ed"/>
+    <text x="729" y="269" text-anchor="middle" fill="#38725f" font-size="17" font-weight="700">FIX</text>
+    <text x="779" y="272" fill="#244b3f" font-size="22" font-weight="600">局部修复</text>
+    <text x="703" y="305" fill="#526477" font-size="19">已有参数 → 定位障碍 → 编辑权重</text>
+
+    <rect x="680" y="332" width="396" height="93" rx="13" fill="#ffffff" stroke="#e0c9a8" stroke-width="1.5"/>
+    <rect x="694" y="348" width="69" height="30" rx="8" fill="#fbf0df"/>
+    <text x="729" y="369" text-anchor="middle" fill="#956c36" font-size="17" font-weight="700">WRITE</text>
+    <text x="779" y="372" fill="#725333" font-size="22" font-weight="600">从零编写</text>
+    <text x="703" y="405" fill="#526477" font-size="19">全零参数 → 规则电路 → 可执行策略</text>
+
+    <path d="M486 451 V377" stroke="#8797a9" stroke-width="1.8" stroke-dasharray="5 5" fill="none" marker-end="url(#feedback-arrow)"/>
+    <rect x="42" y="452" width="1034" height="65" rx="12" fill="#edf1f6"/>
+    <text x="66" y="480" fill="#4f6278" font-size="18">可选实验条件：Python 张量分析 + 受限前向反馈</text>
+    <text x="66" y="505" fill="#728196" font-size="16">小网络可直接用数字文本；较大网络借助工具。编辑过程禁止训练与梯度下降。</text>
+    <text x="1076" y="544" text-anchor="end" fill="#8390a2" font-size="13">根据 2026-11-02 原文重绘</text>
+  </g>
+</svg>

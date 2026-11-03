@@ -16,6 +16,8 @@ draft: true
 
 > 每篇独立成篇，所需背景在本篇说明，不引用或链接本站其他博文。References 只列论文条目，不添加全文图表、项目或模型主页、代码仓库、数据集主页等资源入口。原论文配图来源写在对应图注中。详见根目录 `AGENTS.md`。
 
+> 作者与单位之后直接进入研究问题，不写来源整理、阅读日期、材料获取等过程说明或开场免责声明。来源、版本和发布日期放在元数据或 References；实验条件与实际局限在相关段落说明。
+
 > 标签从“Embodied AI”“Agents & Self-Improvement”“World Models”“Vision & Spatial Understanding”“Image & Video Generation”中选择 1–2 个主要主题。模型、工具和细分任务等放入 `keywords`，供搜索使用，不增加新标签。
 
 ## 问题与背景

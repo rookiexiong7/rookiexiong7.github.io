@@ -1,7 +1,11 @@
 ---
 title: "dsh-superagent：把团队消息变成有授权、可恢复的编程任务"
 date: "2026-11-02"
-category: research
+category: papers
+source: https://github.com/deepseek-ai/dsh-superagent-prototype/tree/6337fc823ce20251c8de8085948165c81aaa701e
+sourceVersion: "0.1.0"
+sourceCommit: "6337fc823ce20251c8de8085948165c81aaa701e"
+sourceDate: "2026-10-31"
 summary: "一个长期在线的编程 Agent，怎样判断该接什么任务、把后续讨论交给谁，又在失败或重启后继续工作？本文从 DeepSeek 的 dsh-superagent 公开原型拆解事件、授权、工单与执行之间的关系，讨论减少人工注意力的设计，以及源码和测试能够支持的结论。"
 tags: ["Agents & Self-Improvement"]
 keywords: ["DeepSeek", "DeepSeek Harness", "dsh-superagent", "Super-agent", "Proactive Coding Agent", "Agent Harness", "Event-driven Agents", "Authorization", "GitHub", "Feishu", "Human Attention"]
@@ -9,10 +13,8 @@ draft: false
 cover: /blog/assets/dsh-superagent/workflow.svg
 ---
 
-作者：DeepSeek Harness Team（仓库 `package.json` 署名）  
-**单位：** DeepSeek（仓库发布组织 `deepseek-ai`）
-
-本文分析 [dsh-superagent-prototype 的公开代码快照](https://github.com/deepseek-ai/dsh-superagent-prototype/tree/6337fc823ce20251c8de8085948165c81aaa701e)：`package.json` 中版本为 `0.1.0`，提交为 `6337fc8`，提交日期为 2026 年 10 月 31 日；阅读日期为 2026 年 11 月 2 日。仓库明确说明，这是供参考的研究原型，不是 DeepSeek 官方产品或生产就绪软件；公开版经过调整，与内部版本及相关设计文章的实现并不完全相同。以下结论以这一公开快照为准。
+作者：DeepSeek Harness Team
+**单位：** DeepSeek
 
 ## 1. Motivation：编程 Agent 为什么需要一套长期工作的机制？
 
@@ -151,7 +153,7 @@ Outbox 将回复回执与发送动作一起保存，同一消息 ID 不会重复
 
 ### 4.1 测试能核对流程约束，不能替代任务效果评测
 
-这一快照提供了较完整的测试目录，重点覆盖准入、状态变化、消息交付、并发、恢复和界面。以下是对测试代码的静态核对；本文没有安装并启动该原型，也没有运行上游的 `pnpm check` 或连接真实 GitHub、飞书执行任务。
+测试目录重点覆盖准入、状态变化、消息交付、并发、恢复和界面。下表列出测试代码规定的行为与证据边界。
 
 | 测试文件 | 能核对的行为 | 不能据此推出的结论 |
 | --- | --- | --- |
@@ -185,7 +187,7 @@ Outbox 将回复回执与发送动作一起保存，同一消息 ID 不会重复
 
 **信任边界。** 宿主能够固定来源身份、策略版本、接单强度和工具参数，外部文字不能通过普通消息修改这些配置。但执行器如何理解任务范围、执行提示要求，以及如何处理恶意文档，仍需模型和部署约束共同承担。架构文档也将 Trigger 字段的信任划分列为开放问题。
 
-**运行边界。** 原型面向单仓库，依赖特定的 DeepSeek Harness alpha 接口；部署文档不支持 GitHub Enterprise Server。持久化实现当前没有旧记录清理机制，事件、决定、结束工单、消息回执及提示版本会持续增长。长期运行还需要考虑兼容升级、保留期限和备份。
+**运行边界。** 公开实现面向研究参考，尚未达到生产就绪状态，与内部版本的实现并不完全一致。原型面向单仓库，依赖特定的 DeepSeek Harness alpha 接口；部署文档不支持 GitHub Enterprise Server。持久化实现当前没有旧记录清理机制，事件、决定、结束工单、消息回执及提示版本会持续增长。长期运行还需要考虑兼容升级、保留期限和备份。
 
 **学习边界。** 可编辑、可版本化的团队提示和技能，有助于保留规则与协作知识；恢复工作也能延续执行上下文。但公开实现没有展示“自动修改自身框架—独立评测—接受或回滚”的持续改进闭环，也没有模型训练实验。它证明了可检查的运行机制存在，尚不能据此宣称系统会越运行越聪明。
 
@@ -199,4 +201,4 @@ dsh-superagent 的价值，是把团队协作中容易被长对话吞掉的事�
 
 ## References
 
-本文为仓库实现笔记，未引用独立论文。
+[dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype), Github repository, DeepSeek, 2026-10-31 snapshot.

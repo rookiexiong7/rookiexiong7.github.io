@@ -21,7 +21,7 @@ cover: /blog/assets/grounded-action-model/overview.webp
 
 视觉语言动作模型（VLA）通常从图文预训练获得语义能力，世界动作模型（WAM）则借助视频生成预训练获得动态先验。这些能力有价值，但其预训练目标未必直接要求模型给出操作对象的精确三维位置和尺寸。有限的机器人示范因而还要承担把语义和视觉特征转换成空间动作依据的工作。
 
-Grounded Action Model（GAM）提出：**先用可提示的三维定位模型明确“操作谁、在哪里、占据多大空间”，再让机器人示范教会策略如何操作这些对象。** 本文依据 arXiv v2（2026-09-25），初版发布于 2026-09-20。
+Grounded Action Model（GAM）提出：**先用可提示的三维定位模型明确“操作谁、在哪里、占据多大空间”，再让机器人示范教会策略如何操作这些对象。**
 
 [![GAM 将文本、点和框提示转换成物体中心的图像与检测 token，再预测机器人动作](/blog/assets/grounded-action-model/overview.webp)](/blog/assets/grounded-action-model/overview.webp)
 
